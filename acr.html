@@ -34,16 +34,16 @@
     .page {
       max-width: 780px;
       margin: 0 auto;
-      padding: 1.8rem 1.5rem 4rem;
+      padding: 2.5rem 1.5rem 4rem;
     }
 
     .site-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 1.2rem;
-      border-bottom: 1px solid #e6e6ec;
-      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #d7e0e5;
+      margin-bottom: 2.5rem;
       gap: 1rem;
     }
 
@@ -54,9 +54,9 @@
     }
 
     .client-logo {
-      height: 56px;
-      width: 150px;
-      object-fit: cover;
+      height: 30px;
+      width: 80px;
+      object-fit: contain;
     }
 
     .axall-badge {
@@ -73,7 +73,7 @@
     }
 
     .acr-title {
-      font-size: 1.7rem;
+      font-size: 2rem;
       font-weight: 700;
       margin: 0 0 1.2rem;
       line-height: 1.3;
@@ -172,7 +172,7 @@
 
     hr {
       border: none;
-      border-top: 1px solid #e6e6ec;
+      border-top: 1px solid #d7e0e5;
       margin: 2.5rem 0;
     }
 
@@ -210,13 +210,12 @@
     }
 
     .acr-table th {
-      background: #e6e6ec;
-      color: #1a1b1f;
+      background: #1a3a5c;
+      color: #fff;
       text-align: left;
       padding: 0.6rem 0.75rem;
       font-weight: 600;
-      border: 1px solid #d2d2de;
-      line-height: 1.2em;
+      border: 1px solid #0d2640;
     }
 
     .acr-table td {
@@ -226,11 +225,11 @@
       line-height: 1.5;
     }
 
-    .acr-table tr:nth-child(even) td { background: #f7f7ff; }
+    .acr-table tr:nth-child(even) td { background: #f5f8fb; }
     .acr-table tr:nth-child(odd)  td { background: #fff; }
 
     .acr-table tr.en-heading-row td {
-      background: #ececf8 !important;
+      background: #e8edf2 !important;
       font-style: italic;
       font-weight: 600;
       color: #2a3a4a;
@@ -272,8 +271,8 @@
       line-height: 1.6;
     }
 
-    .acr-note a, .section-note a { color: #2121a3; }
-    a { color: #2121a3; }
+    .acr-note a, .section-note a { color: #0057b8; }
+    a { color: #0057b8; }
     a:hover { text-decoration: underline; }
 
     .lang-toggle {
@@ -308,14 +307,13 @@
   function getSlug() {
     const host  = window.location.hostname;
     const parts = host.split('.');
-    // accessibility.client.com → client
+
     if ((parts[0] === 'accessibility' || parts[0] === 'prieinamumas') && parts.length >= 3) {
       return parts.slice(1, -1).join('.');
     }
     return new URLSearchParams(window.location.search).get('slug') || '';
   }
 
-  // Detect lang from subdomain: prieinamumas.* → lt, else → en
   function getLangFromHost() {
     const parts = window.location.hostname.split('.');
     if (parts[0] === 'prieinamumas') return 'lt';
@@ -324,7 +322,7 @@
 
   const rawSlug   = getSlug();
   const hostLang  = getLangFromHost();
-  // Append lang suffix to slug for KV lookup: axall:lt or axall:en
+
   const slug      = rawSlug ? `${rawSlug}:${hostLang}` : '';
 
   let auditData = {}, acrData = {}, scopeData = {};
@@ -342,16 +340,13 @@
     return;
   }
 
-  // ── Lang init ─────────────────────────────────────────────────────────────
   const lang = auditData.lang || hostLang || 'en';
-  const t    = initLang(lang); // from translations.js — sets <html lang>
+  const t    = initLang(lang);
 
-  // ── Data extraction from new Worker response shape ─────────────────────────
   const clientName   = auditData.clientDetails || '';
   const auditTitle   = langField(auditData.auditTitle, auditData.auditTitleLT, lang);
   const productName  = langField(auditData.productVersion, auditData.productVersionLT, lang);
 
-  // ── Page title (browser tab)
   document.title = `${t.pageTitle} — ${auditTitle}`;
   const reportDate   = auditData.auditDate || '';
   const description  = langField(auditData.productDescription, auditData.productDescriptionLT, lang);
@@ -370,7 +365,6 @@
   const records      = acrData.rows || [];
   const scopeRecords = scopeData.rows || [];
 
-  // ── Date formatter for ACR (long format: "3 October 2023")
   function formatReportDate(isoDate, lang) {
     if (!isoDate) return '';
     const locale = lang === 'lt' ? 'lt-LT' : 'en-GB';
@@ -379,7 +373,6 @@
     });
   }
 
-  /* ── Standards table ──────────────────────────────────────────────────────── */
   function renderStandards() {
     const s = settings;
     if (!vpat) return '<span>—</span>';
@@ -387,7 +380,7 @@
     const rows = [];
 
     if (isEN) {
-      // Order: WCAG 2.0, WCAG 2.1, EN 301 549
+
       const wcag20Label = langField(s.wcag20LabelEN, s.wcag20LabelLT, lang);
       const wcag21Label = langField(s.wcag21LabelEN, s.wcag21LabelLT, lang);
       const en311Label  = langField(s.en311LabelEN,  s.en311LabelLT,  lang);
@@ -434,7 +427,6 @@
     return table + '</tbody></table>';
   }
 
-  /* ── Formatted text renderer ──────────────────────────────────────────────── */
   function renderFormattedText(text) {
     if (!text || !text.trim()) return '';
     const lines = text.split('\n');
@@ -479,7 +471,6 @@
     return html || `<p class="acr-field-value">${esc(text)}</p>`;
   }
 
-  /* ── Evaluation Scope renderer ────────────────────────────────────────────── */
   function renderEvalScope(rows) {
     if (!rows || !rows.length) return '';
     let html = '<ol>';
@@ -493,7 +484,6 @@
     return html + '</ol>';
   }
 
-  /* ── Rich text renderer for contact field ─────────────────────────────────── */
   function renderRichContact(text) {
     if (!text) return '';
     const lines = text.split('\n');
@@ -524,7 +514,6 @@
     return html;
   }
 
-  /* ── Contact / Evaluators section ────────────────────────────────────────── */
   function renderContact(contactTxt, evals) {
     let html = '';
     if (contactTxt) html += renderRichContact(contactTxt);
@@ -553,7 +542,6 @@
     return html;
   }
 
-  /* ── Evaluation Methods renderer ──────────────────────────────────────────── */
   function renderEvalMethods(methods, evalData) {
     const assistiveTechs = evalData.assistiveTech ? evalData.assistiveTech.split(',').map(s => s.trim()).filter(Boolean) : [];
     const autoTools      = evalData.automatedTools ? evalData.automatedTools.split(',').map(s => s.trim()).filter(Boolean) : [];
@@ -591,7 +579,6 @@
     return html;
   }
 
-  /* ── Inline markdown converter ────────────────────────────────────────────── */
   function convertInlineMarkdown(text) {
     if (!text) return '';
     return text
@@ -599,25 +586,22 @@
       .replace(/\[([^\]]+)\]\((mailto:[^)]+)\)/g, (_, label, url) => `<a href="${url}">${label}</a>`);
   }
 
-  /* ── Domain extractor ─────────────────────────────────────────────────────── */
   function getDomain(url) {
     if (!url) return '';
     try { return new URL(url.startsWith('http') ? url : 'https://' + url).hostname.replace(/^www\./, ''); }
     catch { return url.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0]; }
   }
 
-  /* ── Product name renderer ────────────────────────────────────────────────── */
   function renderProductName(auditTitle, productVersion, productUrl) {
     const domain = getDomain(productUrl);
     const href   = productUrl ? (productUrl.startsWith('http') ? productUrl : `https://${productUrl}`) : '';
 
-    // Always build the title line — with URL in brackets if available
     const titleLine = domain
       ? `${esc(auditTitle)} (<a href="${href}" target="_blank" rel="noopener">www.${domain}</a>)`
       : esc(auditTitle);
 
     if (productVersion && productVersion.trim()) {
-      // App with version — title + URL + version block (all items as flat list)
+
       const versionLines = productVersion.split('\n')
         .map(l => l.trim().replace(/^[•●\-\*]\s*/, '').trim())
         .filter(Boolean);
@@ -629,13 +613,12 @@
     return titleLine || '—';
   }
 
-  /* ── Lang toggle ──────────────────────────────────────────────────────────── */
   function buildLangToggle(langs, currentLang) {
     if (!langs || langs.length < 2) return '';
     const host = window.location.hostname;
-    const path = window.location.pathname; // '/acr' or '/'
+    const path = window.location.pathname;
     const parts = host.split('.');
-    const domain = parts.slice(1).join('.'); // axall.digital or telia.lt
+    const domain = parts.slice(1).join('.');
 
     const labels = { en: 'English', lt: 'Lietuvių' };
     const subdomains = { en: 'accessibility', lt: 'prieinamumas' };
@@ -651,18 +634,15 @@
     return `<div class="lang-toggle">${links.join(' <span class="lang-sep">|</span> ')}</div>`;
   }
 
-  /* ── Build evaluation intro sentence ─────────────────────────────────────── */
   const scopeCount  = scopeRecords.length;
   const shortLabel  = langField(auditData.productType?.referredAsEN, auditData.productType?.referredAsLT, lang) || 'website';
 
-  // EN scope word (nominative plural)
   const scopeWord   = shortLabel === 'application' ? 'screens'
                     : shortLabel === 'document'    ? 'documents'
                     : shortLabel === 'documents'   ? 'documents'
                     : shortLabel === 'software'    ? 'screens'
                     : 'web pages';
 
-  // LT scope word (genitive plural — used throughout LT sentence)
   const scopeWordLT = shortLabel === 'application' ? 'ekranų'
                     : shortLabel === 'document'    ? 'dokumentų'
                     : shortLabel === 'documents'   ? 'dokumentų'
@@ -690,7 +670,6 @@
         .replace('{section}', t.scopeSection)
     : t.evalIntroNoScope.replace('{specialist}', specialistText);
 
-  /* ── Header HTML ──────────────────────────────────────────────────────────── */
   const contactHtml = renderContact(contactText, evaluators);
   const evalHtml    = renderEvalMethods(methodologies, auditData);
 
@@ -733,7 +712,6 @@
 
   document.getElementById('acr-header').innerHTML = headerHtml;
 
-  /* ── Parse ACR rows ───────────────────────────────────────────────────────── */
   const wcagA  = [];
   const wcagAA = [];
   const enByChapter = {};
@@ -768,8 +746,6 @@
   wcagAA.sort(numSort);
   Object.values(enByChapter).forEach(arr => arr.sort(numSort));
 
-  /* ── Renderers ────────────────────────────────────────────────────────────── */
-  /* ── Remarks auto-translator ─────────────────────────────────────────────── */
   function translateRemarks(text, lang, t) {
     if (lang === 'en' || !text) return text;
     return text
@@ -844,7 +820,6 @@
     return html + '</tbody></table>';
   }
 
-  /* ── EN chapter metadata ──────────────────────────────────────────────────── */
   const EN_BASE = 'https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf';
   const EN_CHAPTERS = {
     4:  { url: `${EN_BASE}#page=20` },
@@ -859,7 +834,6 @@
     13: { url: `${EN_BASE}#page=86` },
   };
 
-  /* ── Build body ───────────────────────────────────────────────────────────── */
   let body = '';
 
   body += `
@@ -930,7 +904,6 @@
     }
   }
 
-  // Build legal disclaimer — Airtable override takes priority, else use translations.js default
   function buildDisclaimer(legalOverride, t, clientName, auditTitle, vpat, reportDate) {
     const text = legalOverride || t.legalDisclaimerDefault;
     if (!text) return '';
