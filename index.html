@@ -333,8 +333,11 @@
       setHtml('page-subtitle', buildIntro(d, t, lang));
 
       setText('usage-heading', t.usageHeading);
-      const usageParas = t.usageFallback.split('\n').filter(p => p.trim());
-      setHtml('usage-text', usageParas.map(p => `<p>${p}</p>`).join(''));
+      const appearanceRaw = ((lang === 'lt' ? (d.appearanceGuidanceUrlLT || d.appearanceGuidanceUrl) : d.appearanceGuidanceUrl) || '').trim();
+      const p3 = /^https:\/\//i.test(appearanceRaw)
+        ? t.usageP3Own.replace('{url}', appearanceRaw.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'))
+        : t.usageP3W3C;
+      setHtml('usage-text', [t.usageP1, t.usageP2, p3, t.usageP4].map(p => `<p>${p}</p>`).join(''));
 
       if (d.productType?.showCompat && compatTxt) {
         const compatHeading = lang === 'lt' ? 'Suderinamumas su pagalbinėmis technologijomis' : 'Compatibility with assistive technology';
