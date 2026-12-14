@@ -81,7 +81,8 @@
       <section aria-labelledby="feedback-heading">
         <h2 id="feedback-heading"></h2>
         <p id="feedback-intro"></p>
-        <div id="contact-info"></div>
+        <ul id="contact-info"></ul>
+        <p id="feedback-sensitive" class="hidden"></p>
         <p id="feedback-note"></p>
       </section>
 
@@ -354,7 +355,16 @@
 
       setText('feedback-heading', t.feedbackHeading);
       setText('feedback-intro', t.feedbackIntro);
-      setHtml('contact-info', renderContactInfo(contactTxt || ''));
+      const escAttr = v => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      const emailVal = (contactTxt || '').trim();
+      const feedbackRaw = ((lang === 'lt' ? (d.feedbackFormUrlLT || d.feedbackFormUrl) : d.feedbackFormUrl) || '').trim();
+      const hasForm = /^https:\/\//i.test(feedbackRaw);
+      const items = [];
+      if (emailVal) items.push(`<li>${t.emailLabel}: <a href="mailto:${escAttr(emailVal)}">${escAttr(emailVal)}</a></li>`);
+      if (hasForm) items.push(`<li><a href="${escAttr(feedbackRaw)}" target="_blank" rel="noopener">${t.feedbackFormLink}</a></li>`);
+      setHtml('contact-info', items.join(''));
+      if (!items.length) hide('contact-info');
+      if (hasForm) { setText('feedback-sensitive', t.feedbackSensitive); show('feedback-sensitive'); }
       setHtml('feedback-note', t.feedbackNote);
 
       setText('technical-heading', t.technicalHeading);
