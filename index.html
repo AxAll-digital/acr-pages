@@ -251,7 +251,7 @@
           const appName = langField(d.productVersion, d.productVersionLT, lang) || '';
           addLi(`${t.introApp}${appName ? ': ' + appName : ''}`);
           added = true;
-        } else if (lc.includes('document')) {
+        } else if (lc.includes('non-web')) {
           addLi(t.introDocs);
           added = true;
         }
