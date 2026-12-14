@@ -218,8 +218,12 @@ const UI = {
     introCollective:        'the digital services',
     introProvidedBy:        'These services are provided by',
 
-    usageHeading:           'Using our digital services',
-    usageFallback:          'We aim to make our digital services inclusive and accessible for people of all abilities.\nMany users may benefit from adjusting their device, operating system, or browser accessibility settings or using assistive technologies—for example, screen readers, display and text size adjustments, or color and contrast settings.\nFor guidance, please refer to your device, operating system, or browser accessibility help resources, which explain how to configure these features. If you need help adapting our services to your needs, please <a href="#feedback-heading">contact us for assistance</a>.',
+    usageHeading:           'How you should be able to use these digital services',
+    usageP1:                'We strive to make our digital services inclusive and easy to use for people of all abilities and disabilities.',
+    usageP2:                'While the digital services are designed to be user-friendly in their default state, many users may benefit from customizing their computer, tablet, or smartphone settings. Customizations might include having content read aloud, changing the color scheme, or enlarging the font size.',
+    usageP3Own:             'If these features would enhance your experience, see our <a href="{url}" target="_blank" rel="noopener">guidance on adjusting appearance</a>. It explains how to change settings on your device and browser.',
+    usageP3W3C:             'If these features would enhance your experience, see the W3C guidance on <a href="https://www.w3.org/WAI/users/browsing/" target="_blank" rel="noopener">customizing your computer and browser</a> (external site).',
+    usageP4:                'If you have difficulty adapting the digital services to your needs, please <a href="#feedback-heading">contact us for assistance</a>.',
 
     limitationsHeading:     'Limitations of these digital services\' accessibility',
     knownLimitations:       'Known Limitations',
@@ -368,8 +372,12 @@ const UI = {
     introCollective:        'skaitmeninės paslaugos',
     introProvidedBy:        'Paslaugas teikia',
 
-    usageHeading:           'Naudojimasis mūsų skaitmeninėmis paslaugomis',
-    usageFallback:          'Mes siekiame, kad mūsų skaitmeninės paslaugos būtų įtraukios ir prieinamos visiems žmonėms. Jei naudojate pagalbines technologijas ar specialius prieinamumo nustatymus, mūsų paslaugos sukurtos taip, kad veiktų su standartinėmis įrenginio, naršyklės ir operacinės sistemos prieinamumo funkcijomis. Jei susiduriate su sunkumais, <a href="#feedback-heading">susisiekite su mumis</a>.',
+    usageHeading:           'Kaip turėtumėte galėti naudotis šiomis skaitmeninėmis paslaugomis',
+    usageP1:                'Siekiame, kad mūsų skaitmeninės paslaugos būtų įtraukios ir lengvai naudojamos visų gebėjimų ir negalių turintiems žmonėms.',
+    usageP2:                'Nors skaitmeninės paslaugos sukurtos taip, kad būtų patogios naudoti numatytąja būsena, daugeliui naudotojų gali būti naudinga pritaikyti kompiuterio, planšetės ar išmaniojo telefono nustatymus. Pritaikymas gali apimti turinio skaitymą garsiai, spalvų schemos keitimą ar šrifto didinimą.',
+    usageP3Own:             'Jei šios funkcijos pagerintų jūsų patirtį, žr. mūsų <a href="{url}" target="_blank" rel="noopener">nurodymus, kaip pritaikyti išvaizdą</a>. Juose paaiškinta, kaip pakeisti įrenginio ir naršyklės nustatymus.',
+    usageP3W3C:             'Jei šios funkcijos pagerintų jūsų patirtį, žr. W3C nurodymus apie <a href="https://www.w3.org/WAI/users/browsing/" target="_blank" rel="noopener">kompiuterio ir naršyklės pritaikymą</a> (išorinė nuoroda, tekstas anglų kalba).',
+    usageP4:                'Jei kyla sunkumų pritaikant skaitmenines paslaugas prie savo poreikių, <a href="#feedback-heading">susisiekite su mumis</a>.',
 
     limitationsHeading:     'Šių skaitmeninių paslaugų prieinamumo apribojimai',
     knownLimitations:       'Žinomi apribojimai',
