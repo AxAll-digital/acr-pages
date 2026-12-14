@@ -372,7 +372,13 @@
 
       setText('technical-heading', t.technicalHeading);
       const directive = directiveLabel(d.applicableDirective, lang);
-      setText('client-name-commitment', `${clientName} ${t.technicalCommitment} ${directive}.`);
+      const escHtml = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const legalBasis = langField(d.legalBasisStatement, d.legalBasisStatementLT, lang).trim();
+      if (legalBasis) {
+        setHtml('client-name-commitment', `${escHtml(clientName)} ${t.technicalCommitmentShort} <strong>${t.legalBasisLabel}</strong> ${escHtml(legalBasis)}`);
+      } else {
+        setText('client-name-commitment', `${clientName} ${t.technicalCommitment} ${directive}.`);
+      }
       setText('compliance-subheading', t.complianceSubheading);
 
       const productLabel = auditTitle || langField(d.productVersion, d.productVersionLT, lang);
@@ -383,11 +389,29 @@
       const wcag21Url    = s.wcag21URL || '';
       const isEnStandard = (d.vpat || '').includes('EN 301 549');
 
-      let complianceSentence = `${productLabel} ${statusLabel}`;
-      if (isEnStandard) {
-        complianceSentence += ` ${lang === 'lt' ? 'su' : 'with'} <a href="${en321Url}" target="_blank" rel="noopener">${en321Label}</a> ${lang === 'lt' ? 'ir' : 'and'} <a href="${wcag21Url}" target="_blank" rel="noopener">${wcag21Label}</a>.`;
+      const statusKey = (d.complianceStatus || '').toLowerCase();
+      const outcome = statusKey.includes('fully') ? t.outcomeFully
+        : statusKey.includes('partial') ? t.outcomePartially
+        : (statusKey.includes('not') || statusKey.includes('non')) ? t.outcomeNot : '';
+      let complianceSentence;
+      if (outcome) {
+        const who = escHtml(langField(d.evaluatorDescription, d.evaluatorDescriptionLT, lang).trim() || t.evaluatorDefault);
+        const period = testingPeriod ? t.compliancePeriod.replace('{period}', escHtml(testingPeriod)) : '';
+        const stdLink = `<a href="${en321Url}" target="_blank" rel="noopener">${en321Label}</a>`;
+        const wcagLink = `<a href="${wcag21Url}" target="_blank" rel="noopener">${wcag21Label}</a>`;
+        complianceSentence = (isEnStandard ? t.complianceTpl : t.complianceTplSimple)
+          .replace('{who}', () => who)
+          .replace('{std}', () => isEnStandard ? stdLink : escHtml(d.vpat || ''))
+          .replace('{wcag}', () => wcagLink)
+          .replace('{period}', () => period)
+          .replace('{outcome}', () => outcome);
       } else {
-        complianceSentence += ` ${lang === 'lt' ? 'su' : 'with'} ${d.vpat || ''}.`;
+        complianceSentence = `${productLabel} ${statusLabel}`;
+        if (isEnStandard) {
+          complianceSentence += ` ${lang === 'lt' ? 'su' : 'with'} <a href="${en321Url}" target="_blank" rel="noopener">${en321Label}</a> ${lang === 'lt' ? 'ir' : 'and'} <a href="${wcag21Url}" target="_blank" rel="noopener">${wcag21Label}</a>.`;
+        } else {
+          complianceSentence += ` ${lang === 'lt' ? 'su' : 'with'} ${d.vpat || ''}.`;
+        }
       }
       setHtml('compliance-sentence', complianceSentence);
       setHtml('compliance-acr-note', t.complianceNote);
@@ -398,10 +422,7 @@
       const reviewedPart = reviewedOn ? `, ${t.lastReviewedOn} <strong>${reviewedOn}</strong>` : '';
       setHtml('preparation-date-sentence', `${t.preparedOn} <strong>${preparedOn}</strong>${reviewedPart}.`);
 
-      const standard = d.vpat || '';
-      setHtml('preparation-testing-sentence',
-        `${t.testedIn} <strong>${testingPeriod || '—'}</strong> ${t.testedAgainst} ${standard} ${lang === 'lt' ? 'reikalavimus' : ''}. ${t.testedSample}`
-      );
+      setHtml('preparation-testing-sentence', t.testedSample);
 
       setText('issuance-heading', t.issuanceHeading);
       setText('issued-by-label', t.issuedBy);
