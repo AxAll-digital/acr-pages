@@ -247,6 +247,9 @@ const UI = {
 
     statementDate:          'Statement Date',
     lastReviewed:           'Last Reviewed',
+    feedbackFormLink:       'Send accessibility feedback',
+    emailLabel:             'Email',
+    feedbackSensitive:      'Please avoid sharing sensitive details in the form, such as personal financial information, health-related details, or any other sensitive topics.',
     feedbackTime:           'Feedback Response Time',
 
     issuanceHeading:        'Official issuance and approval',
@@ -394,6 +397,9 @@ const UI = {
 
     statementDate:          'Pareiškimo data',
     lastReviewed:           'Paskutinė peržiūra',
+    feedbackFormLink:       'Pateikti prieinamumo atsiliepimą',
+    emailLabel:             'El. paštas',
+    feedbackSensitive:      'Prašome formoje nenurodyti jautrios informacijos, pvz., asmeninės finansinės informacijos, su sveikata susijusių duomenų ar kitų jautrių temų.',
     feedbackTime:           'Grįžtamojo ryšio atsakymo laikas',
 
     issuanceHeading:        'Oficialus išleidimas ir patvirtinimas',
