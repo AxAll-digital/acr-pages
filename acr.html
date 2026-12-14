@@ -518,6 +518,11 @@
     let html = '';
     if (contactTxt) html += renderRichContact(contactTxt);
 
+    const feedbackRaw = (lang === 'lt' ? (auditData.feedbackFormUrlLT || auditData.feedbackFormUrl) : auditData.feedbackFormUrl) || '';
+    if (/^https:\/\//i.test(feedbackRaw)) {
+      html += `<p><a href="${esc(feedbackRaw)}" target="_blank" rel="noopener">${esc(t.feedbackFormLink)}</a></p>`;
+    }
+
     const lead     = evals.find(e => e.isLead) || evals[0];
     const disReviewer = evals.find(e => e.isDisabilityReviewer) || (evals.length > 1 ? evals[1] : null);
 
