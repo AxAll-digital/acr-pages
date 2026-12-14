@@ -396,9 +396,11 @@
       let complianceSentence;
       if (outcome) {
         const who = escHtml(langField(d.evaluatorDescription, d.evaluatorDescriptionLT, lang).trim() || t.evaluatorDefault);
-        const period = testingPeriod ? t.compliancePeriod.replace('{period}', escHtml(testingPeriod)) : '';
-        const stdLink = `<a href="${en321Url}" target="_blank" rel="noopener">${en321Label}</a>`;
-        const wcagLink = `<a href="${wcag21Url}" target="_blank" rel="noopener">${wcag21Label}</a>`;
+        const auditDateText = d.auditDate ? formatDate(d.auditDate, lang) : '';
+        const period = auditDateText ? t.complianceDate.replace('{period}', escHtml(auditDateText))
+          : testingPeriod ? t.compliancePeriod.replace('{period}', escHtml(testingPeriod)) : '';
+        const stdLink = `<a href="${en321Url}" target="_blank" rel="noopener">${t.complianceEnLabel}</a>`;
+        const wcagLink = `<a href="${wcag21Url}" target="_blank" rel="noopener">${t.complianceWcagLabel}</a>`;
         complianceSentence = (isEnStandard ? t.complianceTpl : t.complianceTplSimple)
           .replace('{who}', () => who)
           .replace('{std}', () => isEnStandard ? stdLink : escHtml(d.vpat || ''))
