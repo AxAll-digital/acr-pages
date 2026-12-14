@@ -1,27 +1,3 @@
-// =============================================================================
-// translations.js — AxAll ACR & Statement pages
-// Edit this file to update UI labels and translations.
-// Do not edit index.html or acr.html for translation changes.
-//
-// Structure:
-//   SHARED HELPERS     — 1. Field resolver (used by both pages)
-//   ACR HELPERS        — 2. Conformance label map
-//                        3. EN 301 549 clause section labels
-//                        4. EN 301 549 cross-reference term translations
-//   STATEMENT HELPERS  — 5. Compliance status label map
-//                        6. Applicable Directive label map
-//   UI STRINGS         — all display text, grouped as: SHARED → ACR → STATEMENT
-// =============================================================================
-
-// =============================================================================
-// SHARED HELPERS
-// =============================================================================
-
-// -----------------------------------------------------------------------------
-// 1. Field resolver
-// Returns LT value if lang === 'lt' and LT value is non-empty.
-// Falls back to EN value. Never returns blank if EN exists.
-// -----------------------------------------------------------------------------
 function langField(enValue, ltValue, lang) {
   if (lang === 'lt' && ltValue && ltValue.trim() !== '') {
     return ltValue;
@@ -29,14 +5,6 @@ function langField(enValue, ltValue, lang) {
   return enValue || '';
 }
 
-// =============================================================================
-// ACR HELPERS
-// =============================================================================
-
-// -----------------------------------------------------------------------------
-// 2. Conformance level label map
-// Maps Airtable EN conformance values → translated UI label
-// -----------------------------------------------------------------------------
 function conformanceLabel(raw, t) {
   const map = {
     'Supports':           t.supports,
@@ -48,10 +16,6 @@ function conformanceLabel(raw, t) {
   return map[raw] || raw;
 }
 
-// -----------------------------------------------------------------------------
-// 3. EN 301 549 Clause section labels
-// Keys must match exactly the single select option names in Airtable.
-// -----------------------------------------------------------------------------
 const clauseLabels = {
   en: {
     '4 - Functional Performance Statements (FPS)':              '4 - Functional Performance Statements (FPS)',
@@ -89,11 +53,6 @@ function clauseLabel(raw, lang) {
   return (clauseLabels[lang] && clauseLabels[lang][raw]) || raw;
 }
 
-// -----------------------------------------------------------------------------
-// 4. EN 301 549 cross-reference bracketed term translations
-// Used in "Also applies to" lists: "9.1.1.1 (Web)" → "9.1.1.1 (Saitynas)"
-// Keys must match exactly the terms in parentheses in Airtable EN ref field
-// -----------------------------------------------------------------------------
 const enRefTerms = {
   en: {},
   lt: {
@@ -120,13 +79,6 @@ function enRefLabel(lang) {
   return lang === 'lt' ? 'Taip pat taikoma EN 301 549 kriterijams:' : 'Also applies to EN 301 549 Criteria:';
 }
 
-// =============================================================================
-// STATEMENT HELPERS
-// =============================================================================
-
-// -----------------------------------------------------------------------------
-// 5. Compliance status label map
-// -----------------------------------------------------------------------------
 const complianceLabels = {
   en: {
     'Fully Compliant':     'Compliant',
@@ -144,9 +96,6 @@ function complianceLabel(raw, lang) {
   return (complianceLabels[lang] && complianceLabels[lang][raw]) || raw;
 }
 
-// -----------------------------------------------------------------------------
-// 6. Applicable Directive label map
-// -----------------------------------------------------------------------------
 const directiveLabels = {
   en: {
     'Directive (EU) 2019/882 on the accessibility requirements for products and services (European Accessibility Act, EAA)':
@@ -166,27 +115,19 @@ function directiveLabel(raw, lang) {
   return (directiveLabels[lang] && directiveLabels[lang][raw]) || raw;
 }
 
-// =============================================================================
-// UI STRINGS — grouped as: SHARED → ACR → STATEMENT
-// Add new keys here; use t.keyName in templates.
-// =============================================================================
 const UI = {
   en: {
 
-    // ── SHARED ───────────────────────────────────────────────────────────────
-    // Page titles
     pageTitle:              'Accessibility Conformance Report',
     statementTitle:         'Accessibility Statement',
     htmlLang:               'en',
 
-    // Conformance level labels (ACR tables)
     supports:               'Supports',
     partiallySup:           'Partially Supports',
     doesNotSup:             'Does Not Support',
     notApplicable:          'Not Applicable',
     notEvaluated:           'Not Evaluated',
 
-    // Common field labels
     contactInfo:            'Contact Information',
     productDescription:     'Product Description',
     evaluators:             'Evaluators',
@@ -197,13 +138,10 @@ const UI = {
     version:                'Version',
     learnMore:              'Learn more',
 
-    // ── ACR ──────────────────────────────────────────────────────────────────
-    // Header
     reportSubtitle:         'Edition',
     vpatEditionNote:        'Based on VPAT® {version}',
     preparedBy:             'Prepared by',
 
-    // Section headings
     nameOfProduct:          'Name of Product/Version',
     reportDate:             'Report Date',
     notesLabel:             'Notes',
@@ -222,7 +160,6 @@ const UI = {
     legalDisclaimer:        'Legal Disclaimer',
     legalDisclaimerDefault: '© {year} {company}. This report reflects the accessibility status of {product} as of the evaluation date indicated above, prepared in accordance with ITI {vpat} Edition. {company} cannot guarantee that information in this report will remain accurate following the date of publication. Any modification, update, or customisation to {product} may affect the accuracy or applicability of this report. This report is provided for informational purposes only.\n\nAxall UAB confirms that the evaluation results accurately reflect the condition of {product} as evaluated within the scope and on the date defined in this report. If {product} is modified after the evaluation date, or if this report is altered by any party other than Axall UAB, Axall UAB cannot be held responsible for the accuracy of the findings presented herein. It is recommended that this report be reviewed following any significant product changes, and at minimum annually.',
 
-    // Table headers
     thCriteria:             'Criteria',
     thConformance:          'Conformance Level',
     thRemarks:              'Remarks and Explanations',
@@ -232,7 +169,6 @@ const UI = {
     yesLabel:               'Yes',
     noLabel:                'No',
 
-    // Terms definitions
     termSupports:           'Supports',
     termSupportsDesc:       'The functionality of the product has at least one method that meets the criterion without known defects or meets with equivalent facilitation.',
     termPartiallySup:       'Partially Supports',
@@ -244,12 +180,10 @@ const UI = {
     termNotEvaluated:       'Not Evaluated',
     termNotEvaluatedDesc:   'The product has not been evaluated against the criterion. This can be used only in WCAG 2.x Level AAA.',
 
-    // Notes
     noteWcagSupports:       'Note: In WCAG tables, the conformance level is marked as "Supports" even when the product does not include content covered by the success criterion. This approach aligns with <a href="https://www.w3.org/TR/WCAG20/#conformance-reqs" target="_blank" rel="noopener">WCAG 2.0 Conformance Requirements</a>.',
     noteWcagVerified:       'Note: Criteria marked as "Supports" indicate that the product\'s conformance has been determined through evaluations using the <a href="#evaluation">testing methods described above</a>.',
     noteEnNotApplicable:    'Note: In EN 301 549 tables, "Not Applicable" is used in cases where a specific function related to the criterion is not part of the product. For example, if the product is Web, all criteria from Chapter 8: Hardware of EN 301 549 will be marked as "Not Applicable." This aligns with the <a href="https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf" target="_blank" rel="noopener">EN 301 549 Conformance Requirements</a>.',
 
-    // WCAG report
     wcagReport:             'WCAG 2.x Report',
     wcagReportIntro:        'Tables 1 and 2 document conformance with the following criteria from EN 301 549:',
     wcagReportClauses:      '<li>Clause 9 — Web</li><li>Clauses 10.1–10.4 of Clause 10 — Non-web documents</li><li>Clauses 11.1–11.4 and 11.8.2 of Clause 11 — Software</li><li>Clauses 12.1.2 and 12.2.4 of Clause 12 — Documentation and support services</li>',
@@ -257,7 +191,6 @@ const UI = {
     tableLevelA:            'Table 1: Success Criteria, Level A',
     tableLevelAA:           'Table 2: Success Criteria, Level AA',
 
-    // EN 301 549 report
     enReport:               'EN 301 549 Report',
     enClauseLabel:          'Clause',
     accessibilityEvaluatedBy: 'Accessibility evaluated by',
@@ -271,16 +204,12 @@ const UI = {
     seeWcagSectionAbove:    'See WCAG 2.x section above.',
     clause4Note:            "Not Applicable. This chapter is informative and does not contain requirements requiring testing. Each aspect of the product's functionality under evaluation is described in detail within the technical requirements tables.",
 
-    // Eval intro sentences ({specialist}, {count}, {word}, {title}, {section} are placeholders)
     evalIntroWithScope:     'This conformance report is based on the results of an accessibility evaluation conducted by {specialist}, which included a sample of {count} {word}. These {word} were selected by AxAll UAB as representative of the overall accessibility and functionality of the {title}. The {word} are listed below in the section "{section}".',
     evalIntroNoScope:       'This conformance report is based on the results of an accessibility evaluation conducted by {specialist}.',
 
-    // ACR footer
     backToStatement:        'Back to Accessibility Statement',
     viewFullReport:         'View Full Conformance Report',
 
-    // ── STATEMENT ─────────────────────────────────────────────────────────────
-    // Intro
     introAppliesTo:         'This accessibility statement applies to the following digital services:',
     introWebsite:           'Website',
     introApp:               'Mobile application',
@@ -289,30 +218,25 @@ const UI = {
     introCollective:        'the digital services',
     introProvidedBy:        'These services are provided by',
 
-    // Usage
     usageHeading:           'Using our digital services',
     usageFallback:          'We aim to make our digital services inclusive and accessible for people of all abilities.\nMany users may benefit from adjusting their device, operating system, or browser accessibility settings or using assistive technologies—for example, screen readers, display and text size adjustments, or color and contrast settings.\nFor guidance, please refer to your device, operating system, or browser accessibility help resources, which explain how to configure these features. If you need help adapting our services to your needs, please <a href="#feedback-heading">contact us for assistance</a>.',
 
-    // Limitations
     limitationsHeading:     'Limitations of these digital services\' accessibility',
     knownLimitations:       'Known Limitations',
     plannedFix:             'Planned Fix Timeline',
     acrLinkCompliant:       'For details on the evaluation scope and testing methods used, see the <a href="acr">Accessibility Conformance Report</a>.',
     acrLinkNonCompliant:    'We are actively working to address these issues. For a complete list of known issues and their status, see the <a href="acr">Accessibility Conformance Report</a>.',
 
-    // Feedback
     feedbackHeading:        'Feedback and Contact',
     feedbackIntro:          'If you encounter any accessibility issues or difficulties, please let us know via:',
     feedbackNote:           'To help us address your issue, please include the details recommended in <a href="https://www.w3.org/WAI/users/inaccessible" target="_blank" rel="noopener">"Contacting Organizations about Inaccessible Websites" (external site)</a>. We welcome all constructive feedback and will carefully review accessibility and usability issues.',
 
-    // Technical / compliance
     technicalHeading:       'Technical information on accessibility',
     technicalCommitment:    'is committed to making its digital products accessible, in accordance with',
     complianceStatus:       'Compliance Status',
     complianceSubheading:   'Compliance status',
     complianceNote:         'Compliance status is based on the results of an accessibility conformance evaluation. Detailed information about the evaluation, including its scope, methods, and findings, is available in the <a href="acr">Accessibility Conformance Report</a>.',
 
-    // Preparation
     preparationHeading:     'Preparation of this statement',
     preparedOn:             'This accessibility statement was prepared on',
     lastReviewedOn:         'and last reviewed on',
@@ -321,23 +245,19 @@ const UI = {
     testedAgainst:          'against',
     testedSample:           'The evaluation included a representative sample of user flows and content.',
 
-    // Dates / metadata
     statementDate:          'Statement Date',
     lastReviewed:           'Last Reviewed',
     feedbackTime:           'Feedback Response Time',
 
-    // Issuance
     issuanceHeading:        'Official issuance and approval',
     issuedBy:               'Issued by',
 
-    // Certification
     certHeading:            'Accessibility certification',
     certBody:               'The digital service is listed in the Accessibility Registry by Axall.',
     certIdLabel:            'Certificate ID',
     certRegistryLink:       'Visit the Accessibility Registry for more information.',
     registryUrl:            'Accessibility Registry',
 
-    // Footer
     viewFullAcr:            'View the full Accessibility Conformance Report →',
     enforcementHeading:     'Enforcement',
 
@@ -345,7 +265,6 @@ const UI = {
 
   lt: {
 
-    // ── SHARED ───────────────────────────────────────────────────────────────
     pageTitle:              'Prieinamumo atitikties ataskaita',
     statementTitle:         'Atitikties paraiška dėl prieinamumo',
     htmlLang:               'lt',
@@ -366,7 +285,6 @@ const UI = {
     version:                'Versija',
     learnMore:              'Sužinoti daugiau',
 
-    // ── ACR ──────────────────────────────────────────────────────────────────
     reportSubtitle:         'leidimas',
     vpatEditionNote:        'Parengta pagal VPAT® {version}',
     preparedBy:             'Parengė',
@@ -439,7 +357,6 @@ const UI = {
     backToStatement:        'Grįžti į pareiškimą dėl prieinamumo',
     viewFullReport:         'Peržiūrėti visą atitikties ataskaitą',
 
-    // ── STATEMENT ─────────────────────────────────────────────────────────────
     introAppliesTo:         'Ši atitikties paraiška dėl prieinamumo (toliau – Atitikties paraiška) taikoma šioms skaitmeninėms paslaugoms:',
     introWebsite:           'Interneto svetainė',
     introApp:               'Mobilioji programėlė',
@@ -494,30 +411,8 @@ const UI = {
   },
 };
 
-// -----------------------------------------------------------------------------
-// 8. Initialise — call once after API response arrives
-// Sets <html lang=""> and returns the correct string set
-// -----------------------------------------------------------------------------
 function initLang(lang) {
   const safeLang = (lang === 'lt') ? 'lt' : 'en';
   document.documentElement.lang = safeLang;
   return UI[safeLang];
 }
-
-// -----------------------------------------------------------------------------
-// Usage reference (do not delete — documents API for template authors)
-//
-// After fetching /api/audit/:slug:
-//   const data = await resp.json();
-//   const lang = data.lang || 'en';
-//   const t = initLang(lang);
-//
-// UI labels:       t.pageTitle  /  t.thCriteria  etc.
-// Data fields:     langField(data.auditTitle, data.auditTitleLT, lang)
-// Clause headers:  clauseLabel(row.enClause, lang)
-// Conformance:     conformanceLabel(row.conformance, t)
-// Compliance:      complianceLabel(data.complianceStatus, lang)
-// Directive:       directiveLabel(data.applicableDirective, lang)
-// WCAG labels:     langField(data.settings.wcag21LabelEN, data.settings.wcag21LabelLT, lang)
-// EN ref terms:    translateEnRef(text, lang) / enRefLabel(lang)
-// -----------------------------------------------------------------------------
